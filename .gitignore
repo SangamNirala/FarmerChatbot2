@@ -42,10 +42,7 @@ ENV/
 htmlcov/
 .hypothesis/
 
-# Vector Stores and Data
-data/vector_stores/
-*.faiss
-*.pkl
+
 
 # Logs
 *.log
