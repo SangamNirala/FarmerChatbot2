@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriculture Chatbot - Citrus Farming Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌿 Agriculture Chatbot</h1>
+            <p class="subtitle">Your Citrus Farming Assistant</p>
+        </header>
+
+        <div class="chat-container">
+            <div id="chatMessages" class="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <strong>Bot:</strong> Hello! I'm your agriculture assistant. Ask me about citrus diseases or government schemes for farmers.
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <input 
+                    type="text" 
+                    id="userInput" 
+                    placeholder="Ask about citrus diseases or government schemes..."
+                    autocomplete="off"
+                >
+                <button id="sendButton" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+
+        <div class="examples">
+            <p><strong>Try asking:</strong></p>
+            <button class="example-btn" onclick="setExample('What is citrus canker?')">What is citrus canker?</button>
+            <button class="example-btn" onclick="setExample('What government schemes are available for farmers?')">Government schemes</button>
+            <button class="example-btn" onclick="setExample('How to treat HLB disease?')">Treat HLB disease</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

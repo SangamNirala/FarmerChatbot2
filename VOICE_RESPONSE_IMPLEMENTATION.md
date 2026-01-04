@@ -126,7 +126,7 @@ text_to_speech = create_text_to_speech(
 
 ```bash
 # Submit a query
-curl -X POST http://localhost:8000/query \
+curl -X POST http://localhost:8002/query \
   -H "Content-Type: application/json" \
   -d '{"question": "What are the symptoms of citrus canker?"}'
 
@@ -139,7 +139,7 @@ curl -X POST http://localhost:8000/query \
 # }
 
 # Generate voice response
-curl http://localhost:8000/query/voice/response/abc123?output_format=file
+curl http://localhost:8002/query/voice/response/abc123?output_format=file
 
 # Response
 # {
@@ -152,14 +152,14 @@ curl http://localhost:8000/query/voice/response/abc123?output_format=file
 # }
 
 # Download audio file
-curl http://localhost:8000/audio/abc123_en.mp3 -o response.mp3
+curl http://localhost:8002/audio/abc123_en.mp3 -o response.mp3
 ```
 
 ### Example 2: Generate Voice Response in Hindi
 
 ```bash
 # Generate Hindi audio for the same query
-curl http://localhost:8000/query/voice/response/abc123?language=hi&output_format=both
+curl http://localhost:8002/query/voice/response/abc123?language=hi&output_format=both
 
 # Response includes both URL and base64
 # {
@@ -181,7 +181,7 @@ import base64
 
 # Get voice response with base64 encoding
 response = requests.get(
-    "http://localhost:8000/query/voice/response/abc123",
+    "http://localhost:8002/query/voice/response/abc123",
     params={"output_format": "base64", "language": "hi"}
 )
 
@@ -200,7 +200,7 @@ with open("response.mp3", "wb") as f:
 
 ```bash
 # Generate slow speech for educational purposes
-curl http://localhost:8000/query/voice/response/abc123?slow=true&output_format=file
+curl http://localhost:8002/query/voice/response/abc123?slow=true&output_format=file
 
 # Response
 # {

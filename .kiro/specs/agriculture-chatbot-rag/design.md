@@ -811,7 +811,7 @@ LANGCHAIN_PROJECT=agriculture-chatbot
 1. Build vector stores from PDFs during deployment (one-time setup)
 2. Store vector store files in persistent storage
 3. Load vector stores into memory on application startup
-4. Expose FastAPI application on port 8000
+4. Expose FastAPI application on port 8002
 5. Enable health check endpoint for monitoring
 
 **Resource Requirements**:

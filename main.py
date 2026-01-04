@@ -50,6 +50,31 @@ async def lifespan(app: FastAPI):
     # Startup: Initialize components
     try:
         app_state = initialize_application()
+        
+        # Register routers after app_state is initialized
+        health_router = create_health_router(app_state)
+        app.include_router(health_router, tags=["Health"])
+        
+        query_router = create_query_router(app_state)
+        app.include_router(query_router, tags=["Query"])
+        
+        sessions_router = create_sessions_router(app_state)
+        app.include_router(sessions_router, tags=["Sessions"])
+        
+        analytics_router = create_analytics_router(app_state)
+        app.include_router(analytics_router, prefix="/analytics", tags=["Analytics"])
+        
+        recommendations_router = create_recommendations_router(app_state)
+        app.include_router(recommendations_router, prefix="/recommendations", tags=["Recommendations"])
+        
+        feedback_router = create_feedback_router(app_state)
+        app.include_router(feedback_router, tags=["Feedback"])
+        
+        voice_router = create_voice_router(app_state)
+        app.include_router(voice_router, tags=["Voice"])
+        
+        logger.info("✓ All routers registered successfully")
+        
     except Exception as e:
         logger.error(f"Failed to initialize application: {str(e)}")
         raise
@@ -89,35 +114,8 @@ app.add_middleware(
 )
 
 
-# Register routers
-
-# Health and root endpoints
-health_router = create_health_router(app_state)
-app.include_router(health_router, tags=["Health"])
-
-# Query processing endpoints
-query_router = create_query_router(app_state)
-app.include_router(query_router, tags=["Query"])
-
-# Session management endpoints
-sessions_router = create_sessions_router(app_state)
-app.include_router(sessions_router, tags=["Sessions"])
-
-# Analytics endpoints
-analytics_router = create_analytics_router(app_state)
-app.include_router(analytics_router, prefix="/analytics", tags=["Analytics"])
-
-# Recommendations endpoints
-recommendations_router = create_recommendations_router(app_state)
-app.include_router(recommendations_router, prefix="/recommendations", tags=["Recommendations"])
-
-# Feedback endpoints
-feedback_router = create_feedback_router(app_state)
-app.include_router(feedback_router, tags=["Feedback"])
-
-# Voice interface endpoints
-voice_router = create_voice_router(app_state)
-app.include_router(voice_router, tags=["Voice"])
+# Routers will be registered in the lifespan startup event
+# This ensures app_state is initialized before routers are created
 
 
 # Custom exception handlers
@@ -156,7 +154,7 @@ if __name__ == "__main__":
     # Load configuration for host and port
     config = get_config()
     host = config.get("HOST", "0.0.0.0")
-    port = config.get_int("PORT", 8000)
+    port = config.get_int("PORT", 8002)
     
     logger.info(f"Starting server on {host}:{port}")
     

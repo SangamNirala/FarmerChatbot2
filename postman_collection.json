@@ -2,7 +2,7 @@
 	"info": {
 		"_postman_id": "agriculture-chatbot-rag-api",
 		"name": "Agriculture Chatbot RAG API",
-		"description": "Comprehensive API collection for the Agriculture Chatbot RAG System. This intelligent backend helps farmers access information about citrus diseases and government agricultural schemes through natural language queries using Retrieval Augmented Generation (RAG) with LangChain/LangGraph.\n\n## Features\n- Intent classification (Disease, Scheme, Hybrid)\n- Semantic search with vector stores\n- Multi-turn conversation support\n- Re-ranking for improved accuracy\n- LangSmith tracing integration\n\n## Getting Started\n1. Set the `base_url` environment variable to your API endpoint (default: http://localhost:8000)\n2. Ensure the API is running with vector stores loaded\n3. Start with the health check endpoint to verify system status\n4. Try example queries for different intent types\n\n## Intent Types\n- **Disease**: Queries about citrus diseases, pests, symptoms, treatments\n- **Scheme**: Queries about government subsidies, schemes, financial assistance\n- **Hybrid**: Queries combining both disease and scheme topics",
+		"description": "Comprehensive API collection for the Agriculture Chatbot RAG System. This intelligent backend helps farmers access information about citrus diseases and government agricultural schemes through natural language queries using Retrieval Augmented Generation (RAG) with LangChain/LangGraph.\n\n## Features\n- Intent classification (Disease, Scheme, Hybrid)\n- Semantic search with vector stores\n- Multi-turn conversation support\n- Re-ranking for improved accuracy\n- LangSmith tracing integration\n\n## Getting Started\n1. Set the `base_url` environment variable to your API endpoint (default: http://localhost:8002)\n2. Ensure the API is running with vector stores loaded\n3. Start with the health check endpoint to verify system status\n4. Try example queries for different intent types\n\n## Intent Types\n- **Disease**: Queries about citrus diseases, pests, symptoms, treatments\n- **Scheme**: Queries about government subsidies, schemes, financial assistance\n- **Hybrid**: Queries combining both disease and scheme topics",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "agriculture-chatbot-rag"
 	},
@@ -831,7 +831,7 @@
 	"variable": [
 		{
 			"key": "base_url",
-			"value": "http://localhost:8000",
+			"value": "http://localhost:8002",
 			"type": "string"
 		},
 		{
