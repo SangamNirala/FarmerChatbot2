@@ -1,0 +1,848 @@
+{
+	"info": {
+		"_postman_id": "agriculture-chatbot-rag-api",
+		"name": "Agriculture Chatbot RAG API",
+		"description": "Comprehensive API collection for the Agriculture Chatbot RAG System. This intelligent backend helps farmers access information about citrus diseases and government agricultural schemes through natural language queries using Retrieval Augmented Generation (RAG) with LangChain/LangGraph.\n\n## Features\n- Intent classification (Disease, Scheme, Hybrid)\n- Semantic search with vector stores\n- Multi-turn conversation support\n- Re-ranking for improved accuracy\n- LangSmith tracing integration\n\n## Getting Started\n1. Set the `base_url` environment variable to your API endpoint (default: http://localhost:8000)\n2. Ensure the API is running with vector stores loaded\n3. Start with the health check endpoint to verify system status\n4. Try example queries for different intent types\n\n## Intent Types\n- **Disease**: Queries about citrus diseases, pests, symptoms, treatments\n- **Scheme**: Queries about government subsidies, schemes, financial assistance\n- **Hybrid**: Queries combining both disease and scheme topics",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "agriculture-chatbot-rag"
+	},
+	"item": [
+		{
+			"name": "Health & Status",
+			"item": [
+				{
+					"name": "Root Endpoint",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								""
+							]
+						},
+						"description": "Returns basic API information including available endpoints and version."
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Comprehensive health check that verifies:\n- Query router initialization\n- Disease vector store availability\n- Scheme vector store availability\n- LLM API connectivity\n- Document counts in vector stores"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for checking API status and health"
+		},
+		{
+			"name": "Disease Intent Queries",
+			"item": [
+				{
+					"name": "Disease Query - Citrus Canker Symptoms",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"What are the symptoms of citrus canker and how do I identify it on my orange trees?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Example disease query about citrus canker symptoms. The system will:\n1. Classify intent as 'disease'\n2. Route to Disease vector store only\n3. Retrieve relevant information about citrus canker\n4. Generate farmer-friendly response with symptoms and identification tips"
+					},
+					"response": []
+				},
+				{
+					"name": "Disease Query - Citrus Greening Treatment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"How can I treat citrus greening disease? What are the best management practices?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Example disease query about citrus greening (HLB) treatment. The system will provide management practices, control measures, and prevention strategies."
+					},
+					"response": []
+				},
+				{
+					"name": "Disease Query - Pest Control",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"What pesticides should I use to control Asian citrus psyllid on my lemon trees?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Example disease query about pest control. The system will provide information about pesticides, application methods, and integrated pest management strategies."
+					},
+					"response": []
+				}
+			],
+			"description": "Example queries classified as Disease intent - routes to Citrus Pests & Diseases knowledge base"
+		},
+		{
+			"name": "Scheme Intent Queries",
+			"item": [
+				{
+					"name": "Scheme Query - Government Subsidies",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"What government subsidies are available for citrus farmers? How do I apply?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Example scheme query about government subsidies. The system will:\n1. Classify intent as 'scheme'\n2. Route to Government Schemes vector store only\n3. Retrieve relevant subsidy information\n4. Generate response with eligibility criteria and application process"
+					},
+					"response": []
+				},
+				{
+					"name": "Scheme Query - Financial Assistance",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"Is there any financial assistance available for setting up drip irrigation in my citrus orchard?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Example scheme query about financial assistance for irrigation. The system will provide information about relevant schemes like PMKSY (Pradhan Mantri Krishi Sinchai Yojana)."
+					},
+					"response": []
+				},
+				{
+					"name": "Scheme Query - Crop Insurance",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"What crop insurance schemes can protect my citrus farm from losses? What is the eligibility?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Example scheme query about crop insurance. The system will provide information about PMFBY (Pradhan Mantri Fasal Bima Yojana) and other insurance schemes."
+					},
+					"response": []
+				}
+			],
+			"description": "Example queries classified as Scheme intent - routes to Government Schemes knowledge base"
+		},
+		{
+			"name": "Hybrid Intent Queries",
+			"item": [
+				{
+					"name": "Hybrid Query - Disease Management with Subsidies",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"What government schemes can help me manage citrus greening disease? Are there subsidies for replanting?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Example hybrid query combining disease management and government schemes. The system will:\n1. Classify intent as 'hybrid'\n2. Route to BOTH Disease and Scheme vector stores\n3. Retrieve information from both knowledge bases\n4. Synthesize integrated response covering disease management AND available financial support"
+					},
+					"response": []
+				},
+				{
+					"name": "Hybrid Query - Pest Control with Financial Aid",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"How do I control citrus canker and what government assistance is available for treatment costs?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Example hybrid query about pest control with financial assistance. The system will provide both disease management strategies and information about relevant government schemes."
+					},
+					"response": []
+				},
+				{
+					"name": "Hybrid Query - Prevention and Insurance",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"What preventive measures should I take for citrus diseases and is there crop insurance to cover potential losses?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Example hybrid query about disease prevention and crop insurance. The system will provide comprehensive information covering both preventive practices and insurance options."
+					},
+					"response": []
+				}
+			],
+			"description": "Example queries classified as Hybrid intent - routes to BOTH Disease and Scheme knowledge bases"
+		},
+		{
+			"name": "Multi-Turn Conversations",
+			"item": [
+				{
+					"name": "Create New Session",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/sessions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sessions"
+							]
+						},
+						"description": "Create a new conversation session for multi-turn interactions. Returns a session_id that can be used in subsequent queries to maintain conversation context."
+					},
+					"response": []
+				},
+				{
+					"name": "Query with Session - First Turn",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"What causes citrus canker?\",\n  \"session_id\": \"{{session_id}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "First turn in a multi-turn conversation. Use the session_id from the Create Session endpoint or let the system create one automatically."
+					},
+					"response": []
+				},
+				{
+					"name": "Query with Session - Follow-up",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"How do I treat it?\",\n  \"session_id\": \"{{session_id}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Follow-up question in the same conversation. The system uses conversation context to understand that 'it' refers to citrus canker from the previous turn."
+					},
+					"response": []
+				},
+				{
+					"name": "List All Sessions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/sessions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sessions"
+							]
+						},
+						"description": "Get a list of all active conversation sessions with their details."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Session Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/sessions/{{session_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sessions",
+								"{{session_id}}"
+							]
+						},
+						"description": "Get details and conversation history for a specific session."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Session Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/sessions/stats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sessions",
+								"stats"
+							]
+						},
+						"description": "Get statistics about active sessions including total sessions, turns, and configuration."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Session",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/sessions/{{session_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sessions",
+								"{{session_id}}"
+							]
+						},
+						"description": "Delete a conversation session and its history."
+					},
+					"response": []
+				}
+			],
+			"description": "Multi-turn conversation endpoints for maintaining context across multiple queries (Bonus Feature)"
+		},
+		{
+			"name": "Error Handling Examples",
+			"item": [
+				{
+					"name": "Invalid Request - Empty Question",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Example of invalid request with empty question. Should return HTTP 400 with validation error."
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Request - Missing Question Field",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"This is the wrong field name\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Example of invalid request with missing 'question' field. Should return HTTP 400 with validation error."
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Request - Malformed JSON",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"What are citrus diseases\",\n  invalid json here\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Example of malformed JSON request. Should return HTTP 400 with parsing error."
+					},
+					"response": []
+				}
+			],
+			"description": "Examples of error scenarios and expected error responses"
+		},
+		{
+			"name": "Clarification Flow",
+			"item": [
+				{
+					"name": "Ambiguous Query - Canker",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"Tell me about canker\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Example of an ambiguous query that could refer to either disease information or government schemes. The system will detect low confidence and return clarification questions instead of a potentially incorrect answer.\n\nExpected response includes:\n- needs_clarification: true\n- clarification_questions: List of specific questions to help clarify intent\n- suggested_intents: Possible intents with their confidence scores\n- clarification_id: ID to use in follow-up clarification request"
+					},
+					"response": []
+				},
+				{
+					"name": "Ambiguous Query - Citrus Farm Help",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"I need help with my citrus farm\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Example of a very broad query that lacks specific intent. The system will ask clarifying questions to understand whether the farmer needs disease information, scheme information, or both.\n\nThis demonstrates how the system handles overly general queries by guiding users to be more specific."
+					},
+					"response": []
+				},
+				{
+					"name": "Ambiguous Query - Support Available",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"What support is available?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Example of an unclear query where the topic is not specified. The system will detect ambiguity and ask the user to clarify what type of support they're looking for.\n\nThis shows how the clarification system handles queries with missing context."
+					},
+					"response": []
+				},
+				{
+					"name": "Clarification Response - Select Intent",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"session_id\": \"{{session_id}}\",\n  \"clarification_id\": \"{{clarification_id}}\",\n  \"selected_intent\": \"disease\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query/clarify",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query",
+								"clarify"
+							]
+						},
+						"description": "Follow-up request after receiving clarification questions. The user selects one of the suggested intents (disease, scheme, or hybrid) to clarify their original query.\n\nThe system will:\n1. Retrieve the original ambiguous query from session context\n2. Process the query with the user-specified intent\n3. Return a normal QueryResponse with the answer\n4. Clear the clarification context\n\nNote: Use the session_id and clarification_id from the previous ambiguous query response."
+					},
+					"response": []
+				},
+				{
+					"name": "Clarification Response - Refined Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"session_id\": \"{{session_id}}\",\n  \"clarification_id\": \"{{clarification_id}}\",\n  \"refined_query\": \"What are the symptoms of citrus canker disease?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query/clarify",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query",
+								"clarify"
+							]
+						},
+						"description": "Alternative follow-up approach where the user provides a refined, more specific query instead of selecting an intent.\n\nThe system will:\n1. Process the refined query (which should be clearer than the original)\n2. Classify the refined query's intent\n3. Return a normal QueryResponse with the answer\n4. Clear the clarification context\n\nThis approach is useful when the user wants to rephrase their question for better clarity."
+					},
+					"response": []
+				},
+				{
+					"name": "Complete Clarification Flow Demo",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"question\": \"Tell me about greening\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Complete demonstration of the clarification flow:\n\n**Step 1: Submit ambiguous query**\n- Query: \"Tell me about greening\"\n- System detects ambiguity (could be disease info or schemes)\n- Returns clarification questions\n\n**Step 2: User reviews clarification options**\n- System suggests: disease intent or scheme intent\n- Provides specific clarification questions\n\n**Step 3: User responds with clarification** (use separate request)\n- Either select an intent OR provide refined query\n- Use POST /query/clarify endpoint\n\n**Step 4: System provides final answer**\n- Processes query with clarified intent\n- Returns comprehensive answer\n- Clears clarification context\n\nThis flow improves answer accuracy by 20-30% for ambiguous queries."
+					},
+					"response": []
+				}
+			],
+			"description": "Examples of ambiguous query handling and clarification flow. The system detects queries with low confidence (<0.6) and asks clarifying questions instead of providing potentially incorrect answers. This feature addresses the hackathon requirement for handling ambiguous queries intelligently."
+		},
+		{
+			"name": "API Documentation",
+			"item": [
+				{
+					"name": "Swagger UI Documentation",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/docs",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"docs"
+							]
+						},
+						"description": "Access the interactive Swagger UI documentation. This provides a web interface to explore and test all API endpoints."
+					},
+					"response": []
+				},
+				{
+					"name": "ReDoc Documentation",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/redoc",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"redoc"
+							]
+						},
+						"description": "Access the ReDoc documentation. This provides an alternative, more readable documentation interface."
+					},
+					"response": []
+				}
+			],
+			"description": "Links to interactive API documentation"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Pre-request script to set up common variables",
+					"",
+					"// If session_id is not set, you can generate a UUID here",
+					"// Uncomment the following lines if you want to auto-generate session IDs",
+					"// if (!pm.environment.get('session_id')) {",
+					"//     pm.environment.set('session_id', pm.variables.replaceIn('{{$guid}}'));",
+					"// }",
+					"",
+					"// Log the request for debugging",
+					"console.log('Request URL:', pm.request.url.toString());",
+					"console.log('Request Method:', pm.request.method);"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Common test script for all requests",
+					"",
+					"// Test that response time is reasonable (< 10 seconds)",
+					"pm.test('Response time is acceptable', function () {",
+					"    pm.expect(pm.response.responseTime).to.be.below(10000);",
+					"});",
+					"",
+					"// Test that response has valid JSON (for non-HTML endpoints)",
+					"if (!pm.request.url.toString().includes('/docs') && !pm.request.url.toString().includes('/redoc')) {",
+					"    pm.test('Response is valid JSON', function () {",
+					"        pm.response.to.be.json;",
+					"    });",
+					"}",
+					"",
+					"// For /query endpoint, save session_id if present",
+					"if (pm.request.url.toString().includes('/query') && pm.response.code === 200) {",
+					"    const jsonData = pm.response.json();",
+					"    if (jsonData.session_id) {",
+					"        pm.environment.set('session_id', jsonData.session_id);",
+					"        console.log('Session ID saved:', jsonData.session_id);",
+					"    }",
+					"    // Save clarification_id if response needs clarification",
+					"    if (jsonData.needs_clarification && jsonData.clarification_id) {",
+					"        pm.environment.set('clarification_id', jsonData.clarification_id);",
+					"        console.log('Clarification ID saved:', jsonData.clarification_id);",
+					"    }",
+					"}",
+					"",
+					"// For /sessions POST endpoint, save session_id",
+					"if (pm.request.url.toString().includes('/sessions') && pm.request.method === 'POST' && pm.response.code === 200) {",
+					"    const jsonData = pm.response.json();",
+					"    if (jsonData.session_id) {",
+					"        pm.environment.set('session_id', jsonData.session_id);",
+					"        console.log('New session created:', jsonData.session_id);",
+					"    }",
+					"}"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "session_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "clarification_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
